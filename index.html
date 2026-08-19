@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CD Soneja | Web Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--naranja:#bf3604;--naranja-oscuro:#8c2703;--naranja-claro:#e8703f;--naranja-suave:#fbeee8;--oscuro:#3d1204;--oscuro-medio:#5c1d06;--verde:#027333;--verde-oscuro:#01421d;--amarillo:#f2e527;--rojo:#d91a1a;--blanco:#fff;--gris-claro:#f2f2f2;--gris:#dedede;--texto:#1f1a18;}
+*{margin:0;padding:0;box-sizing:border-box}
+img,svg{max-width:100%}
+html{overflow-x:hidden}
+body{font-family:'Barlow',sans-serif;background:var(--blanco);color:var(--texto);overflow-x:hidden}
+header{background:var(--naranja);position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:10px 40px;border-bottom:2px solid rgba(0,0,0,.18)}
+.logo-area{display:flex;align-items:center;gap:14px;cursor:pointer}
+.club-name{font-family:'Bebas Neue',sans-serif;color:var(--blanco);font-size:26px;letter-spacing:2px;line-height:1}
+.TextHistory{font-family:'Bebas Neue',sans-serif;color:var(--naranja);font-size:26px;letter-spacing:2px;line-height:1}
+.club-name span{display:block;font-size:12px;letter-spacing:4px;color:rgba(255,255,255,.5);font-family:'Barlow',sans-serif;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn-naranja{background:var(--amarillo);color:var(--texto);font-weight:700;font-size:12px;letter-spacing:1px;padding:9px 20px;border:none;cursor:pointer;text-transform:uppercase}
+.btn-naranja:hover{background:#ded214}
+.btn-borde{background:transparent;color:var(--blanco);border:1.5px solid rgba(255,255,255,.3);font-size:12px;font-weight:600;padding:8px 18px;text-transform:uppercase;cursor:pointer}
+.btn-borde:hover{border-color:var(--amarillo);color:var(--amarillo)}
+nav{display:flex;padding:0 40px;overflow-x:auto;background:var(--naranja-oscuro)}
+nav a{color:rgba(255,255,255,.85);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:13px 18px;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;transition:all .2s}
+nav a:hover,nav a.active{color:var(--blanco);border-bottom-color:var(--amarillo)}
+
+.nav-dropdown-trigger{position:relative;display:flex;align-items:center;gap:6px}
+.nav-dropdown-trigger .nav-caret{font-size:9px;transition:transform .25s}
+.nav-dropdown-trigger.open .nav-caret{transform:rotate(180deg)}
+.nav-dropdown-trigger.open{color:var(--blanco);border-bottom-color:var(--amarillo)}
+.nav-dropdown-menu{display:none;position:fixed;min-width:230px;background:var(--naranja-oscuro);border-top:2px solid var(--amarillo);box-shadow:0 14px 30px rgba(0,0,0,.4);z-index:300;padding:6px 0}
+.nav-dropdown-trigger.open .nav-dropdown-menu{display:block}
+.nav-dropdown-menu span{display:block;padding:11px 20px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.85);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.nav-dropdown-menu span:hover{background:rgba(255,255,255,.08);color:var(--amarillo)}
+.page-section{display:none}
+.page-section.active{display:block}
+
+.hero{position:relative;height:580px;overflow:hidden;background:var(--oscuro)}
+.hero-img{width:100%;height:100%;object-fit:cover;opacity: 0.4}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(61,18,4,.94) 30%,rgba(61,18,4,.18) 100%);display:flex;align-items:center;justify-content:space-between;padding:0 80px}
+.hero-content{max-width:580px}
+.hero-badge{display:inline-block;background:var(--amarillo);color:var(--texto);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;margin-bottom:18px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--blanco);line-height:.95;margin-bottom:18px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.hero-title em{color:var(--amarillo);font-style:normal}
+.hero-desc{color:rgba(255,255,255,.8);font-size:16px;line-height:1.6;margin-bottom:28px}
+.hero-cta{display:inline-block;background:var(--amarillo);color:var(--texto);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:14px 32px;cursor:pointer;transition:background .2s}
+.hero-cta:hover{background:#ded214}
+
+.section{padding:60px 40px}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:32px;border-left:5px solid var(--naranja);padding-left:16px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--oscuro);letter-spacing:2px}
+.ver-todo{font-size:13px;font-weight:700;color:var(--naranja);text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+.ver-todo:hover{color:var(--naranja-oscuro)}
+
+.news-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.news-card{overflow:hidden;background:var(--gris-claro);cursor:pointer;transition:transform .25s}
+.news-card:hover{transform:translateY(-4px)}
+/* Por defecto la imagen se muestra con sus proporciones reales: se adapta a lo que subas. */
+.news-card img{width:100%;height:auto;display:block;transition:transform .4s}
+/* Con ajuste:"cover" recorta a una caja fija; con ajuste:"contain" encaja la imagen entera. */
+.news-card img.fit-cover{height:var(--alto-img,220px);object-fit:cover}
+.news-card img.fit-contain{height:var(--alto-img,220px);object-fit:contain;background:var(--gris-claro)}
+.news-card.featured img.fit-cover,.news-card.featured img.fit-contain{height:var(--alto-img,340px)}
+.news-card:hover img{transform:scale(1.04)}
+.news-body{padding:16px 20px 20px}
+.news-cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:5px}
+.news-card h3{font-family:'Bebas Neue',sans-serif;font-size:21px;color:var(--oscuro);line-height:1.15}
+.news-card.featured h3{font-size:28px}
+.news-meta{font-size:11px;color:#999;margin-top:5px}
+
+.partidos-bg{background:var(--verde-oscuro);padding:60px 40px}
+.partidos-bg .section-title,.partidos-bg .ver-todo{color:var(--blanco)}
+.partidos-bg .section-header{border-left-color:var(--amarillo)}
+.partidos-bg .ver-todo:hover{color:var(--amarillo)}
+.partidos-scroll{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;padding-right:40px;scrollbar-width:thin;scrollbar-color:var(--amarillo) rgba(255,255,255,.12)}
+.partido-card{min-width:270px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:20px;flex-shrink:0;transition:background .2s}
+.partido-card:hover{background:rgba(255,255,255,.12)}
+.partido-card.proximo{border-color:var(--amarillo);box-shadow:0 0 0 1px var(--amarillo)}
+.partido-comp{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:3px}
+.partido-comp.nxt{color:var(--amarillo)}
+.partido-estadio{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:16px}
+.partido-equipos{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.equipo{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.equipo img,.equipo-flag{width:42px;height:42px;object-fit:contain}
+.equipo-flag{font-size:32px;line-height:1}
+.equipo-nombre{font-size:12px;font-weight:700;color:var(--blanco);text-align:center}
+.partido-resultado{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--blanco);text-align:center;letter-spacing:2px;min-width:70px}
+.partido-fecha{font-size:11px;color:rgba(255,255,255,.45);text-align:center;margin-top:14px}
+.sync-status{text-align:right;font-size:11px;color:rgba(255,255,255,.4);margin-top:12px;font-style:italic}
+
+.tabla-section{background:var(--gris-claro);padding:60px 40px}
+.tabla-container{max-width:800px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabla{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+.tabla thead tr{background:var(--oscuro);color:var(--blanco)}
+.tabla th{padding:12px 14px;text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.tabla td{padding:12px 14px;border-bottom:1px solid var(--gris);white-space:nowrap}
+.tabla tbody tr{background:var(--blanco)}
+.tabla tbody tr:nth-child(even){background:#fafafa}
+.tabla tbody tr.destacado{background:var(--naranja-suave);font-weight:700}
+.tabla tbody tr.destacado td{color:var(--oscuro)}
+.tabla tbody tr.descenso{background:#fdf1f1}
+.tabla tbody tr.descenso td{color:var(--rojo)}
+@media(max-width:600px){
+  .tabla{font-size:12px}
+  .tabla th,.tabla td{padding:9px 8px}
+}
+.pos-num{font-weight:700;color:#6b7280;width:30px}
+.tabla tbody tr.zona-ascenso td:first-child{box-shadow:inset 4px 0 0 var(--verde)}
+.tabla tbody tr.zona-playoff td:first-child{box-shadow:inset 4px 0 0 var(--naranja)}
+.tabla tbody tr.zona-descenso td:first-child{box-shadow:inset 4px 0 0 var(--rojo)}
+.temporada-selector{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.temporada-btn{background:transparent;border:2px solid var(--naranja);color:var(--naranja);font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;padding:8px 18px;cursor:pointer;transition:all .2s}
+.temporada-btn:hover{background:var(--naranja);color:var(--blanco)}
+.temporada-btn.active{background:var(--oscuro);border-color:var(--oscuro);color:var(--blanco)}
+.tag-nuevo{display:inline-block;margin-left:8px;background:var(--naranja-suave);color:var(--naranja-oscuro);border:1px solid #f2ddd0;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;vertical-align:middle;cursor:help}
+.tabla-leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:11px;color:#777}
+.tabla-leyenda span{display:flex;align-items:center;gap:6px}
+.tabla-leyenda i{width:10px;height:10px;display:inline-block;border-radius:2px}
+.club-badge{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;display:flex;align-items:center;justify-content:center}
+.club-badge.local{background:var(--amarillo);border-color:var(--amarillo);color:var(--texto)}
+
+.bracket-section{margin-top:56px}
+.bracket-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--oscuro);letter-spacing:1.5px;margin-bottom:18px}
+.bracket-scroll{display:flex;gap:22px;overflow-x:auto;padding-bottom:14px;padding-right:40px}
+.bracket-round{display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:230px;flex-shrink:0}
+.bracket-round-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:2px;text-align:center}
+.bracket-match{background:var(--blanco);border:1px solid var(--gris);padding:12px 14px}
+.bracket-match.jugado{border-left:4px solid var(--oscuro-medio)}
+.bracket-match.pendiente{border-left:4px solid var(--naranja);background:var(--naranja-suave)}
+.bracket-team{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0}
+.bracket-team.win{font-weight:700;color:var(--oscuro)}
+.bracket-team.lose{color:#999}
+.bracket-score{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px}
+.bracket-meta{font-size:10px;color:#aaa;margin-top:6px;padding-top:6px;border-top:1px solid var(--gris)}
+
+.plantilla-section{padding:60px 40px}
+.plantilla-selector{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 32px}
+.plantilla-btn{background:transparent;border:2px solid var(--naranja);color:var(--naranja);font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:9px 20px;cursor:pointer;transition:all .2s}
+.plantilla-btn:hover{background:var(--naranja);color:var(--blanco)}
+.plantilla-btn.active{background:var(--oscuro);border-color:var(--oscuro);color:var(--blanco)}
+.plantilla-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;margin-top:12px}
+.jugador-card{background:var(--gris-claro);border-top:4px solid var(--naranja);overflow:hidden;transition:transform .2s}
+.jugador-card:hover{transform:translateY(-3px)}
+.jugador-dorsal{background:var(--oscuro);color:var(--blanco);font-family:'Bebas Neue',sans-serif;font-size:42px;text-align:center;min-height:80px;display:flex;align-items:center;justify-content:center;letter-spacing:2px;overflow:hidden;padding:18px 0 8px}
+.jugador-info{padding:10px 14px 14px}
+.jugador-nombre{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--oscuro);letter-spacing:.5px;line-height:1.1}
+.jugador-pos{font-size:11px;font-weight:700;color:var(--naranja);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+.jugador-nac{font-size:12px;color:#888;margin-top:2px}
+.grupo-label{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--naranja);letter-spacing:2px;margin:28px 0 0;padding-bottom:8px;border-bottom:2px solid var(--gris)}
+
+.tienda-section{padding:60px 40px}
+.tienda-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.producto-card{border:1px solid var(--gris);transition:box-shadow .2s;cursor:pointer}
+.producto-card:hover{box-shadow:0 8px 30px rgba(191,54,4,.16)}
+.producto-card img{width:100%;height:420px;object-fit:cover;display:block;background:var(--gris-claro)}
+.producto-info{padding:12px 16px 16px}
+.producto-info h4{font-size:14px;font-weight:700;color:var(--oscuro);margin-bottom:5px}
+.producto-precio{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--naranja);letter-spacing:1px}
+.producto-badge{display:inline-block;background:var(--naranja-suave);color:var(--naranja-oscuro);font-size:10px;font-weight:700;padding:2px 8px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+
+.ImagenHistoria{display:block;width:100%;max-width:100%;height:600px;object-fit:cover;margin-top:20px;border-radius:6px;box-shadow:0 4px 20px rgba(61,18,4,.28)}
+
+footer{background:var(--oscuro);color:rgba(255,255,255,.6);padding:50px 40px 30px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:40px;margin-bottom:40px}
+.footer-col h5{color:var(--blanco);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.footer-col a{display:block;color:rgba(255,255,255,.5);font-size:13px;margin-bottom:7px;cursor:pointer}
+.footer-col a:hover{color:var(--amarillo)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+@media(max-width:600px){
+  .footer-bottom{flex-direction:column;gap:14px;text-align:center}
+  .footer-social{order:-1}
+}
+.footer-social{display:flex;gap:12px;align-items:center}
+.footer-social a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6);transition:all .2s;text-decoration:none}
+.footer-social a:hover{background:var(--amarillo);color:var(--texto)}
+.footer-social svg{width:18px;height:18px;fill:currentColor}
+
+.legal-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9000;overflow-y:auto;padding:40px 20px}
+.legal-modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.legal-modal{background:#fff;max-width:860px;width:100%;position:relative;padding:50px 60px 60px}
+.legal-modal-close{position:absolute;top:16px;right:16px;background:#eee;color:#333;border:none;width:36px;height:36px;font-size:18px;cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.legal-modal-close:hover{background:var(--naranja);color:#fff}
+.legal-modal h1{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--oscuro);letter-spacing:2px;margin-bottom:6px}
+.legal-modal .legal-sub{font-size:12px;color:#999;margin-bottom:36px;padding-bottom:20px;border-bottom:2px solid var(--gris)}
+.legal-modal h2{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--naranja);letter-spacing:1px;margin:28px 0 8px}
+.legal-modal p{font-size:14px;color:#444;line-height:1.8;margin-bottom:10px}
+.legal-modal ul{font-size:14px;color:#444;line-height:1.9;padding-left:20px;margin-bottom:10px}
+@media(max-width:700px){.legal-modal{padding:30px 22px 40px}}
+.news-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:8000;overflow-y:auto;padding:40px 20px;justify-content:center;align-items:flex-start}
+.news-modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.news-modal{background:var(--blanco);max-width:780px;width:100%;position:relative}
+.news-modal-img{width:100%;height:auto;max-height:70vh;object-fit:contain;background:var(--gris-claro);display:block}
+.news-modal-body{padding:32px 36px 40px}
+.news-modal-cat{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--naranja);margin-bottom:10px}
+.news-modal-title{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--oscuro);line-height:1;margin-bottom:8px;letter-spacing:1px}
+.news-modal-meta{font-size:12px;color:#999;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--gris)}
+.news-modal-content{font-size:15px;color:#333;line-height:1.8;white-space:pre-wrap}
+.news-modal-close{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);color:#fff;border:none;width:36px;height:36px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.news-modal-close:hover{background:var(--naranja)}
+.news-card{cursor:pointer}
+
+.abonate-section{padding:60px 40px 120px;background:var(--gris-claro)}
+.abonate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:24px}
+.abono-card{background:#fff;border:1px solid var(--gris);overflow:hidden;text-align:center;transition:transform .2s;cursor:pointer}
+.abono-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.abono-card-top{background:var(--oscuro);padding:28px 20px}
+.abono-tipo{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;letter-spacing:2px}
+.abono-precio{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--blanco);letter-spacing:1px;line-height:1}
+.abono-precio span{font-size:18px;color:rgba(255,255,255,.6)}
+.abono-card-body{padding:18px 20px}
+.abono-desc{font-size:13px;color:#666;line-height:1.7;margin-bottom:14px}
+.btn-abono{width:100%;background:var(--naranja);color:#fff;border:none;padding:11px;font-family:'Barlow',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.btn-abono:hover{background:var(--naranja-oscuro)}
+.abonate-aviso{background:#fff;border:1px solid var(--gris);border-left:3px solid var(--naranja);padding:20px 24px;margin-top:28px;display:flex;gap:16px;align-items:flex-start;max-width:680px}
+.abonate-aviso-icon{font-size:28px;flex-shrink:0}
+.abonate-aviso p{font-size:14px;color:#444;line-height:1.7}
+.abonate-aviso strong{color:var(--oscuro)}
+
+.contacto-section{padding:60px 40px 120px;background:var(--blanco)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:24px}
+.contacto-form{display:flex;flex-direction:column;gap:14px}
+.contacto-form input,.contacto-form textarea,.contacto-form select{border:1.5px solid var(--gris);padding:12px 14px;font-family:'Barlow',sans-serif;font-size:14px;color:var(--texto);width:100%;transition:border .2s}
+.contacto-form input:focus,.contacto-form textarea:focus{outline:none;border-color:var(--naranja)}
+.contacto-form textarea{min-height:130px;resize:vertical}
+.btn-enviar{background:var(--naranja);color:#fff;border:none;padding:13px 28px;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;align-self:flex-start}
+.btn-enviar:hover{background:var(--naranja-oscuro)}
+.contacto-info{display:flex;flex-direction:column;gap:20px}
+.contacto-info-item{display:flex;gap:14px;align-items:flex-start}
+.contacto-info-icon{width:44px;height:44px;background:var(--oscuro);color:var(--blanco);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contacto-info-text h4{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--oscuro);margin-bottom:2px}
+.contacto-info-text p{font-size:13px;color:#666;line-height:1.6}
+.contacto-ok{display:none;background:#eaf5ef;border:1.5px solid var(--verde);padding:14px 18px;color:var(--verde);font-size:14px;font-weight:600;margin-top:8px}
+@media(max-width:700px){.contacto-grid{grid-template-columns:1fr}.abonate-section,.contacto-section{padding:40px 20px 80px}}
+.entradas-section{padding:60px 40px 120px;background:var(--blanco)}
+.entradas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:24px}
+.entrada-card{border:1px solid var(--gris);background:#fff;overflow:hidden}
+.entrada-card-header{background:var(--oscuro);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.entrada-comp{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px}
+.entrada-rival{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px}
+.entrada-fecha-badge{background:rgba(255,255,255,.14);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;letter-spacing:1px;white-space:nowrap;align-self:flex-start}
+.entrada-card-body{padding:16px 18px}
+.entrada-info{font-size:13px;color:#666;margin-bottom:14px;line-height:1.7}
+.btn-entradas{width:100%;background:var(--naranja);color:#fff;border:none;padding:11px;font-family:'Barlow',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.btn-entradas:hover{background:var(--naranja-oscuro)}
+.entradas-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:8500;justify-content:center;align-items:center;padding:20px}
+.entradas-modal{background:#fff;max-width:460px;width:100%;position:relative}
+.entradas-modal-header{background:var(--oscuro);color:#fff;padding:22px 28px}
+.entradas-modal-header h3{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;margin-bottom:2px}
+.entradas-modal-header p{font-size:12px;color:rgba(255,255,255,.6)}
+.entradas-modal-body{padding:24px 28px 28px}
+.precios-tabla{width:100%;border-collapse:collapse;margin-bottom:20px}
+.precios-tabla th{background:var(--gris-claro);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 14px;text-align:left;color:#555}
+.precios-tabla td{padding:12px 14px;border-bottom:1px solid var(--gris);font-size:14px}
+.precios-tabla tr:last-child td{border-bottom:none}
+.precios-tabla .precio{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--naranja);letter-spacing:1px}
+.entradas-contacto{background:var(--gris-claro);border:1px solid var(--gris);padding:14px 16px;font-size:13px;line-height:1.7;text-align:center}
+.entradas-contacto strong{display:block;font-size:20px;letter-spacing:1px;margin-top:4px}
+.entradas-modal-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.15);color:#fff;border:none;width:30px;height:30px;font-size:16px;cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.entradas-modal-close:hover{background:rgba(255,255,255,.3)}
+@media(max-width:600px){.entradas-section{padding:40px 20px}.entradas-modal{margin:10px}}
+
+.patrocinadores-bg{background:#01331a;padding:60px 40px 50px;}
+.patrocinadores-bg .section-header{border-left-color:var(--amarillo);}
+.patrocinadores-bg .section-title{color:var(--blanco);}
+.patrocinadores-bg .ver-todo{color:rgba(255,255,255,.55);font-size:12px;}
+.patrocinadores-bg .ver-todo:hover{color:var(--amarillo);}
+.sponsor-tier-label{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px;margin-top:36px;}
+.sponsor-tier-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08);}
+.sponsor-tier-label.gold{color:var(--amarillo);opacity:.7;}
+.sponsor-main-wrap{display:flex;justify-content:center;align-items:center;gap:0;margin-bottom:10px;}
+.sponsor-main-item{display:flex;justify-content:center;align-items:center;padding:28px 52px;transition:border-color .3s, background .3s;cursor:pointer;}
+.sponsor-main-item:hover{border-color:rgba(241,191,0,.3);background:rgba(255,255,255,.03);}
+.sponsor-main-item img{height:60px;width:auto;max-width:220px;object-fit:contain;filter:brightness(0) invert(1) opacity(.6);transition:filter .35s, transform .35s;}
+.sponsor-main-item:hover img{filter:brightness(0) invert(1) opacity(1);transform:scale(1.06);}
+.sponsor-row{display:flex;flex-wrap:wrap;justify-content:center;gap:0;}
+.sponsor-item{display:flex;justify-content:center;align-items:center;padding:22px 36px;flex:1;min-width:160px;max-width:220px;border-right:1px solid rgba(255,255,255,.06);transition:background .3s;cursor:pointer;}
+.sponsor-item:last-child{border-right:none;}
+.sponsor-item:hover{background:rgba(255,255,255,.04);}
+.sponsor-item img{height:38px;width:auto;max-width:150px;object-fit:contain;filter:brightness(0) invert(1) opacity(.45);transition:filter .35s, transform .35s;}
+.sponsor-item:hover img{filter:brightness(0) invert(1) opacity(.9);transform:scale(1.07);}
+.sponsor-collab-row{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-top:0;}
+.sponsor-collab-item{display:flex;justify-content:center;align-items:center;padding:16px 28px;flex:1;min-width:110px;max-width:160px;border-right:1px solid rgba(255,255,255,.05);transition:background .3s;cursor:pointer;}
+.sponsor-collab-item:last-child{border-right:none;}
+.sponsor-collab-item:hover{background:rgba(255,255,255,.03);}
+.sponsor-collab-item img{height:26px;width:auto;max-width:110px;object-fit:contain;filter:brightness(0) invert(1) opacity(.3);transition:filter .35s, transform .3s;}
+.sponsor-collab-item:hover img{filter:brightness(0) invert(1) opacity(.75);transform:scale(1.06);}
+.sponsor-texto{text-align:center;}
+.sponsor-marca{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;color:rgba(255,255,255,.75);transition:color .3s;}
+.sponsor-marca.sm{font-size:20px;letter-spacing:1.5px;color:rgba(255,255,255,.5);}
+.sponsor-marca.xs{font-size:14px;letter-spacing:1.5px;color:rgba(255,255,255,.3);}
+.sponsor-texto:hover .sponsor-marca{color:var(--amarillo);}
+.sponsor-texto.libre{border:1px dashed rgba(255,255,255,.15);}
+.patrocinadores-page-wrap{background:#01331a;padding:60px 40px;}
+.patrocinadores-page-wrap .section-title{color:var(--blanco);}
+.patrocinadores-page-wrap .section-header{border-left-color:var(--amarillo);}
+
+
+.live-dot{display:inline-block;width:8px;height:8px;background:var(--rojo);border-radius:50%;animation:blink 1s infinite;margin-right:4px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+@media(max-width:900px){
+  .news-grid,.tienda-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;text-align:center}
+  .footer-col img{margin:0 auto}
+  .footer-col h5{margin-top:20px}
+  .footer-col a{display:inline-block;margin:3px 8px}
+  .header-top{padding:10px 20px}
+  nav{padding:0 10px}
+  .section,.partidos-bg,.tabla-section,.plantilla-section,.tienda-section{padding:40px 20px}
+  .hero-overlay{padding:0 28px;flex-direction:column;justify-content:center}
+  .hero-title{font-size:48px}
+  .hero-escudo-wrap{display:none}
+  .plantilla-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .jugador-card img{height:160px}
+}
+@media(max-width:480px){
+  .plantilla-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .jugador-card img{height:130px;width:100%;object-fit:cover;display:block}
+  .jugador-nombre{font-size:15px}
+  .plantilla-selector{gap:6px}
+  .plantilla-btn,.temporada-btn{font-size:10px;padding:7px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-area" onclick="showPage('inicio')">
+      <img id="header-escudo" src="https://footballlogosandkits.com/images_esc3/ESPA/VALENCIA/escudos/ESC_C.D.%20SONEJA.png" alt="Escudo CD Soneja" style="height:58px;width:auto;flex-shrink:0;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))"/>
+      <div class="club-name">CD Soneja<span>Club Deportivo Soneja · 1928</span></div>
+    </div>
+    <div class="header-actions">
+      <span class="btn-naranja" onclick="showPage('abonate')">ABÓNATE</span>
+    </div>
+  </div>
+  <nav>
+    <a class="active" onclick="showPage('inicio')">Inicio</a>
+    <a onclick="showPage('historia')">Historia</a>
+    <a onclick="showPage('noticias')">Noticias</a>
+    <a onclick="showPage('partidos')">Partidos</a>
+    <a class="nav-dropdown-trigger" onclick="toggleNavDropdown(event)">Plantilla <span class="nav-caret">▾</span>
+      <div class="nav-dropdown-menu" onclick="event.stopPropagation()">
+        <span onclick="goToSquad(event,'primer')">Primer Equipo</span>
+        <span onclick="goToSquad(event,'juvenil')">Juvenil</span>
+        <span onclick="goToSquad(event,'cadete')">Cadete</span>
+        <span onclick="goToSquad(event,'infantil')">Infantil</span>
+        <span onclick="goToSquad(event,'alevin')">Alevín</span>
+        <span onclick="goToSquad(event,'benjamin')">Benjamín</span>
+      </div>
+    </a>
+    <a class="nav-dropdown-trigger" onclick="toggleNavDropdown(event)">Clasificación <span class="nav-caret">▾</span>
+      <div class="nav-dropdown-menu" onclick="event.stopPropagation()">
+        <span onclick="goToStandings(event,'2026/27')">Temporada 2026/27</span>
+        <span onclick="goToStandings(event,'2025/26')">Temporada 2025/26</span>
+        <span onclick="goToStandings(event,'2024/25')">Temporada 2024/25</span>
+        <span onclick="goToStandings(event,'2023/24')">Temporada 2023/24</span>
+      </div>
+    </a>
+    <a onclick="showPage('tienda')">Tienda</a>
+    <a onclick="showPage('entradas')">Entradas</a>
+    <a onclick="showPage('abonate')">Abónate</a>
+    <a onclick="showPage('contacto')">Contacto</a>
+  </nav>
+</header>
+
+<div id="page-inicio" class="page-section active">
+  <section class="hero">
+    <img class="hero-img" src="https://ffcv.es/wp/wp-content/uploads/2023/05/IMG_3130-2-1024x627.jpg" alt="CD Soneja"/>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <span class="hero-badge">Tercera Federación · Grupo VI</span>
+        <h1 class="hero-title"><em>CD Soneja</em><br/>temporada<br/>2026/27</h1>
+        <p class="hero-desc">El conjunto del Alto Palancia afronta un nuevo curso en el Grupo VI de Tercera Federación tras firmar la permanencia con 45 puntos y un décimo puesto. Carlos Ortí continúa al frente del proyecto de El Arco.</p>
+        <span class="hero-cta" onclick="showPage('partidos')">Ver próximos partidos</span>
+      </div>
+      <div class="hero-escudo-wrap" style="flex-shrink:0;padding-right:40px">
+        <img id="hero-escudo" src="https://footballlogosandkits.com/images_esc3/ESPA/VALENCIA/escudos/ESC_C.D.%20SONEJA.png" alt="Escudo CD Soneja" style="height:300px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(0,0,0,.45))"/>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Últimas Noticias</h2>
+      <span class="ver-todo" onclick="showPage('noticias')">Ver todas →</span>
+    </div>
+    <div class="news-grid" id="home-news"></div>
+  </section>
+  <section class="partidos-bg">
+    <div class="section-header">
+      <h2 class="section-title">Partidos</h2>
+      <span class="ver-todo" onclick="showPage('partidos')">Ver todos →</span>
+    </div>
+    <div class="partidos-scroll" id="home-matches"></div>
+    <div class="sync-status" id="home-sync-status"></div>
+  </section>
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">EL ARCO, CASA DEL SONEJA DESDE 1928</h2>
+      <span class="ver-todo" onclick="showPage('historia')">Ver Historia completa →</span>
+    </div>
+    <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1400&auto=format&fit=crop" class="ImagenHistoria" alt="Campo Municipal El Arco"/>
+    <div class="news-grid" id="home-news"></div>
+  </section> 
+
+  
+  <section class="patrocinadores-bg">
+    <div class="section-header">
+      <h2 class="section-title">Patrocinadores</h2>
+    </div>
+
+    <div class="sponsor-tier-label gold">Patrocinador Principal</div>
+    <div class="sponsor-main-wrap">
+      <div class="sponsor-main-item sponsor-texto"><span class="sponsor-marca">Pallets Castillo</span></div>
+    </div>
+
+    <div class="sponsor-tier-label">Patrocinadores Oficiales</div>
+    <div class="sponsor-row">
+      <div class="sponsor-item sponsor-texto"><span class="sponsor-marca sm">Ayuntamiento de Soneja</span></div>
+      <div class="sponsor-item sponsor-texto"><span class="sponsor-marca sm">Comercios del Alto Palancia</span></div>
+      <div class="sponsor-item sponsor-texto libre" onclick="showPage('contacto')"><span class="sponsor-marca sm">Espacio disponible</span></div>
+    </div>
+
+    <div class="sponsor-tier-label">Colaboradores</div>
+    <div class="sponsor-collab-row">
+      <div class="sponsor-collab-item sponsor-texto libre" onclick="showPage('contacto')"><span class="sponsor-marca xs">Tu empresa aquí</span></div>
+      <div class="sponsor-collab-item sponsor-texto libre" onclick="showPage('contacto')"><span class="sponsor-marca xs">Tu empresa aquí</span></div>
+      <div class="sponsor-collab-item sponsor-texto libre" onclick="showPage('contacto')"><span class="sponsor-marca xs">Tu empresa aquí</span></div>
+      <div class="sponsor-collab-item sponsor-texto libre" onclick="showPage('contacto')"><span class="sponsor-marca xs">Tu empresa aquí</span></div>
+    </div>
+    <p style="text-align:center;margin-top:26px;font-size:13px;color:rgba(255,255,255,.45)">¿Quieres patrocinar al CD Soneja? <span onclick="showPage('contacto')" style="color:var(--amarillo);font-weight:700;cursor:pointer">Contacta con el club →</span></p>
+  </section>
+</div>
+
+<div id="page-noticias" class="page-section">
+  <section class="section">
+    <div class="section-header"><h2 class="section-title">Noticias</h2></div>
+    <div class="news-grid" id="all-news"></div>
+  </section>
+</div>
+
+<div id="page-partidos" class="page-section">
+  <section class="partidos-bg" style="min-height:500px">
+    <div class="section-header"><h2 class="section-title">Calendario · CD Soneja</h2></div>
+    <div class="partidos-scroll" id="all-matches"></div>
+    <div class="sync-status" id="all-sync-status"></div>
+  </section>
+</div>
+
+<div id="page-plantilla" class="page-section">
+  <section class="plantilla-section">
+    <div class="section-header"><h2 class="section-title">Plantilla · CD Soneja</h2></div>
+    <div class="plantilla-selector">
+      <button class="plantilla-btn active" onclick="switchPlantilla('primer')">Primer Equipo</button>
+      <button class="plantilla-btn" onclick="switchPlantilla('juvenil')">Juvenil</button>
+      <button class="plantilla-btn" onclick="switchPlantilla('cadete')">Cadete</button>
+      <button class="plantilla-btn" onclick="switchPlantilla('infantil')">Infantil</button>
+      <button class="plantilla-btn" onclick="switchPlantilla('alevin')">Alevín</button>
+      <button class="plantilla-btn" onclick="switchPlantilla('benjamin')">Benjamín</button>
+    </div>
+    <p style="font-size:13px;color:#666;margin-bottom:4px" id="squad-coach"></p>
+    <div id="squad-content"></div>
+  </section>
+</div>
+
+<div id="page-clasificacion" class="page-section">
+  <section class="tabla-section">
+    <div class="section-header"><h2 class="section-title">Clasificación · Grupo VI · <span id="tabla-temporada">2026/27</span></h2></div>
+    <div class="temporada-selector">
+      <button class="temporada-btn active" data-temporada="2026/27" onclick="switchClasificacion('2026/27')">2026/27</button>
+      <button class="temporada-btn" data-temporada="2025/26" onclick="switchClasificacion('2025/26')">2025/26</button>
+      <button class="temporada-btn" data-temporada="2024/25" onclick="switchClasificacion('2024/25')">2024/25</button>
+      <button class="temporada-btn" data-temporada="2023/24" onclick="switchClasificacion('2023/24')">2023/24</button>
+    </div>
+    <p style="font-size:12px;color:#888;margin-bottom:14px" id="tabla-fecha"></p>
+    <div class="tabla-container">
+      <table class="tabla">
+        <thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th></tr></thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+      <div class="tabla-leyenda" id="tabla-leyenda">
+        <span><i style="background:#027333"></i> Ascenso directo a Segunda Federación</span>
+        <span><i style="background:#bf3604"></i> Play-off de ascenso</span>
+        <span><i style="background:#d91a1a"></i> Descenso a Lliga Comunitat</span>
+      </div>
+    </div>
+
+    <div class="bracket-section">
+      <h3 class="bracket-title">Trayectoria del club</h3>
+      <div class="bracket-scroll" id="bracket-content"></div>
+    </div>
+  </section>
+</div> 
+
+<div id="page-tienda" class="page-section">
+  <section class="tienda-section">
+    <div class="section-header"><h2 class="section-title">Tienda Oficial</h2></div>
+    <div class="tienda-grid" id="store-grid"></div>
+  </section>
+</div>
+
+
+<div id="page-abonate" class="page-section">
+  <section class="abonate-section">
+    <div class="section-header"><h2 class="section-title">Abónate</h2></div>
+    <p style="font-size:14px;color:#666;margin-top:8px">Hazte socio del CD Soneja y disfruta de todos los partidos en el Campo Municipal El Arco.</p>
+    <div class="abonate-grid">
+      <div class="abono-card">
+        <div class="abono-card-top">
+          <div class="abono-tipo">Adulto</div>
+          <div class="abono-precio">100<span> €/temporada</span></div>
+        </div>
+        <div class="abono-card-body">
+          <div class="abono-desc">Acceso a todos los partidos de local durante la temporada 2026/27.</div>
+          <button class="btn-abono" onclick="openAbonateModal('Adulto','100')">Más información</button>
+        </div>
+      </div>
+      <div class="abono-card">
+        <div class="abono-card-top">
+          <div class="abono-tipo">Niños</div>
+          <div class="abono-precio">50<span> €/temporada</span></div>
+        </div>
+        <div class="abono-card-body">
+          <div class="abono-desc">Para los más pequeños. Menores de 14 años con carné de abonado juvenil.</div>
+          <button class="btn-abono" onclick="openAbonateModal('Niños','50')">Más información</button>
+        </div>
+      </div>
+      <div class="abono-card">
+        <div class="abono-card-top">
+          <div class="abono-tipo">Mayores de 65</div>
+          <div class="abono-precio">50<span> €/temporada</span></div>
+        </div>
+        <div class="abono-card-body">
+          <div class="abono-desc">Tarifa especial para mayores de 65 años con acreditación.</div>
+          <button class="btn-abono" onclick="openAbonateModal('Mayores de 65','50')">Más información</button>
+        </div>
+      </div>
+    </div>
+    <div class="abonate-aviso">
+      <p><strong>Descuento para residentes de Soneja:</strong> Presentando documentación acreditativa de residencia, todos los precios del abono tienen un <strong>50% de descuento</strong>. Consúltalo en el club antes de formalizar tu abono.</p>
+    </div>
+  </section>
+</div>
+
+<div class="entradas-modal-overlay" id="abonateModalOverlay" onclick="if(event.target===this)closeAbonateModal()">
+  <div class="entradas-modal">
+    <div class="entradas-modal-header">
+      <button class="entradas-modal-close" onclick="closeAbonateModal()">✕</button>
+      <h3 id="abonate-modal-tipo">Abono</h3>
+      <p id="abonate-modal-precio"></p>
+    </div>
+    <div class="entradas-modal-body">
+      <table class="precios-tabla">
+        <thead><tr><th>Tarifa</th><th>Precio</th></tr></thead>
+        <tbody id="abonate-modal-tabla"></tbody>
+      </table>
+      <div class="abonate-aviso" style="margin-top:0;margin-bottom:16px">
+        <p style="font-size:12px">Presentando documentación de residente de Soneja, <strong>todos los precios tienen un 50% de descuento</strong>.</p>
+      </div>
+      <div class="entradas-contacto">
+        Para tramitar tu abono, contacta con el club:<br/>
+        <strong>+34 684 454 669</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-contacto" class="page-section">
+  <section class="contacto-section">
+    <div class="section-header"><h2 class="section-title">Contacto</h2></div>
+    <div class="contacto-info" style="margin-top:24px;max-width:500px">
+      <div class="contacto-info-item">
+        <div class="contacto-info-text"><h4>Teléfono</h4><p>+34 684 454 669</p></div>
+      </div>
+      <div class="contacto-info-item">
+        <div class="contacto-info-text"><h4>Instalaciones</h4><p>Campo Municipal El Arco<br/>12480 Soneja (Castellón)</p></div>
+      </div>
+      <div class="contacto-info-item">
+        <div class="contacto-info-text"><h4>Email</h4><p><a>info@cdsoneja.es</a></p></div>
+      </div>
+      <div class="contacto-info-item">
+        <div class="contacto-info-text"><h4>Horario de atención</h4><p>Lunes a viernes · 10:00 – 14:00 h<br/>Días de partido · Desde 2h antes</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="page-entradas" class="page-section">
+  <section class="entradas-section">
+    <div class="section-header"><h2 class="section-title">Entradas</h2></div>
+    <p style="font-size:14px;color:#666;margin-top:8px">Selecciona un partido para ver los precios de las entradas.</p>
+    <div class="entradas-grid" id="entradas-grid"></div>
+  </section>
+</div>
+
+<div class="entradas-modal-overlay" id="entradasModalOverlay" onclick="if(event.target===this)closeEntradasModal()">
+  <div class="entradas-modal">
+    <div class="entradas-modal-header">
+      <button class="entradas-modal-close" onclick="closeEntradasModal()">✕</button>
+      <h3 id="entrada-modal-rival">Partido</h3>
+      <p id="entrada-modal-info"></p>
+    </div>
+    <div class="entradas-modal-body">
+      <table class="precios-tabla">
+        <thead><tr><th>Tipo de entrada</th><th>Precio</th></tr></thead>
+        <tbody>
+          <tr><td>Normal</td><td class="precio">20 €</td></tr>
+          <tr><td>Abonados</td><td class="precio">GRATUITO</td></tr>
+          <tr><td>Niños</td><td class="precio">10 €</td></tr>
+          <tr><td>Mayores de 65</td><td class="precio">10 €</td></tr>
+        </tbody>
+      </table>
+      <div class="entradas-contacto">
+        Para comprar entradas, contacta con el club:<br/>
+        <strong>+34 684 454 669</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-historia" class="page-section">
+  <div style="position:relative;overflow:hidden;background:var(--oscuro);">
+    <img src="https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1400&auto=format&fit=crop"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;" alt="Historia del CD Soneja"/>
+    <div style="position:relative;z-index:1;background:linear-gradient(135deg,rgba(61,18,4,.95) 40%,rgba(92,29,6,.6));padding:48px 40px 44px;">
+      <span style="display:inline-block;background:var(--amarillo);color:var(--texto);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;margin-bottom:16px;">Desde 1928</span>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,8vw,72px);color:var(--blanco);line-height:.95;margin-bottom:16px;">CD Soneja<br/><span style="color:var(--amarillo);">Casi un siglo de fútbol</span></h1>
+      <p style="color:rgba(255,255,255,.75);font-size:15px;max-width:520px;line-height:1.65;margin-bottom:28px;">Del fútbol regional del Alto Palancia al fútbol nacional. Un club de pueblo, fundado en 1928, que desde 2023 compite entre los mejores de la Comunidad Valenciana en Tercera Federación.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:20px 28px;">
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--amarillo);line-height:1;">1928</div><div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.6);text-transform:uppercase;">Fundación</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.15);"></div>
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--amarillo);line-height:1;">4</div><div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.6);text-transform:uppercase;">Temporadas en 3ª Fed.</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.15);"></div>
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--amarillo);line-height:1;">9º</div><div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.6);text-transform:uppercase;">Mejor puesto (24/25)</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.15);"></div>
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--amarillo);line-height:1;">1.000</div><div style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,.6);text-transform:uppercase;">Aforo de El Arco</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="background:var(--gris-claro);">
+    <div style="max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:start;">
+      <div>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--oscuro);letter-spacing:1px;margin-bottom:14px;">Un club de pueblo en el fútbol nacional</h2>
+        <p style="font-size:14px;color:#444;line-height:1.8;margin-bottom:12px;">El Club Deportivo Soneja se fundó en 1928 en la localidad castellonense de Soneja, en la comarca del Alto Palancia. Durante casi un siglo, el club compitió exclusivamente en las categorías regionales del fútbol valenciano, ligado siempre a su cantera y a los vecinos del municipio.</p>
+        <p style="font-size:14px;color:#444;line-height:1.8;">Todo cambió en junio de 2023, cuando la ampliación de la Tercera Federación confirmó el ascenso del Soneja a la quinta categoría del fútbol español. Noventa y cinco años después de su fundación, el equipo del Alto Palancia debutaba en competición nacional.</p>
+      </div>
+      <div>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--oscuro);letter-spacing:1px;margin-bottom:14px;">Cuatro temporadas consolidándose</h2>
+        <p style="font-size:14px;color:#444;line-height:1.8;margin-bottom:12px;">Lejos de ser un visitante ocasional, el Soneja se ha asentado en el Grupo VI: 12º en su estreno (2023/24), 9º en 2024/25 —su mejor clasificación histórica— y 10º en 2025/26, con 45 puntos y la permanencia sellada con margen.</p>
+        <p style="font-size:14px;color:#444;line-height:1.8;">El curso 2026/27 será el cuarto consecutivo en categoría nacional, de nuevo con Carlos Ortí en el banquillo y con una plantilla joven construida a partir de las renovaciones de los pilares del vestuario.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header"><h2 class="section-title">Momentos Clave</h2></div>
+    <div style="position:relative;padding-left:32px;border-left:3px solid var(--gris);max-width:820px;">
+
+      <div style="position:relative;margin-bottom:38px;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--oscuro-medio);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--oscuro-medio);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">1928</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">Nace el Club Deportivo Soneja</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">Un grupo de vecinos funda el club en la localidad de Soneja, en el Alto Palancia. El Campo Municipal El Arco se convierte en el punto de encuentro del pueblo cada fin de semana, una tradición que se mantiene casi un siglo después.</p>
+      </div>
+
+      <div style="position:relative;margin-bottom:38px;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--oscuro-medio);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--oscuro-medio);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">1928 – 2023</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">95 años de fútbol regional</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">Durante casi un siglo el Soneja compite únicamente en las categorías regionales de la Comunidad Valenciana, formando a generaciones de jugadores del municipio y de los pueblos vecinos del Alto Palancia.</p>
+      </div>
+
+      <div style="position:relative;margin-bottom:38px;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--naranja);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--naranja);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">Junio 2023</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">El ascenso histórico a Tercera Federación</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">La ampliación de plazas de la Tercera Federación confirma el ascenso del CD Soneja a la quinta categoría del fútbol español. Por primera vez en su historia, el club de un municipio de poco más de mil habitantes competirá en categoría nacional.</p>
+      </div>
+
+      <div style="position:relative;margin-bottom:38px;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--oscuro-medio);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--oscuro-medio);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">2023/24</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">Estreno en el Grupo VI · 12º clasificado</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">El debut en Tercera Federación se salda con una permanencia cómoda y un duodécimo puesto. El Arco recibe por primera vez a rivales como el Villarreal C, el Atlético Levante o el Hércules B.</p>
+      </div>
+
+      <div style="position:relative;margin-bottom:38px;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--naranja);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--naranja);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">2024/25</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">Mejor temporada de la historia · 9º puesto</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">El Soneja firma su mejor clasificación en categoría nacional, cerrando el curso noveno entre dieciocho equipos y consolidando definitivamente al club en el fútbol federado.</p>
+      </div>
+
+      <div style="position:relative;margin-bottom:38px;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--oscuro-medio);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--oscuro-medio);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">Mayo 2025</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">Carlos Ortí llega al banquillo de El Arco</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">El club apuesta por Carlos Ortí para dirigir su tercera temporada consecutiva en Tercera Federación, con el encargo de consolidar el proyecto apostando por jugadores jóvenes en progresión.</p>
+      </div>
+
+      <div style="position:relative;">
+        <div style="position:absolute;left:-41px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--naranja);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--naranja);"></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--naranja);text-transform:uppercase;">2025/26</span>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--oscuro);margin:4px 0 6px;">Permanencia con margen · 10º con 45 puntos</h3>
+        <p style="font-size:14px;color:#555;line-height:1.7;">Tras un arranque complicado que llegó a situar al equipo en puestos de descenso, el Soneja creció con el paso de las jornadas hasta cerrar el curso décimo, con 45 puntos, y despedirse de su afición goleando 5-2 al Jove Español San Vicente en la última jornada.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--gris-claro);">
+    <div class="section-header"><h2 class="section-title">El club, hoy</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:860px;">
+      <div style="background:var(--blanco);border-top:4px solid var(--naranja);padding:20px 22px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--oscuro);letter-spacing:.5px;">Carlos Ortí</div>
+        <div style="font-size:11px;font-weight:700;color:var(--naranja);letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 8px;">Entrenador · 2025 – Actualidad</div>
+        <p style="font-size:13px;color:#555;line-height:1.6;">Llegó a El Arco en mayo de 2025 y renovó para el curso 2026/27 tras firmar la permanencia. Apuesta por un bloque joven y por futbolistas en progresión.</p>
+      </div>
+      <div style="background:var(--blanco);border-top:4px solid var(--naranja);padding:20px 22px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--oscuro);letter-spacing:.5px;">Campo Municipal El Arco</div>
+        <div style="font-size:11px;font-weight:700;color:var(--naranja);letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 8px;">1.000 espectadores</div>
+        <p style="font-size:13px;color:#555;line-height:1.6;">El campo del pueblo, en Soneja (Castellón), es la casa del club desde sus orígenes y uno de los escenarios más particulares del Grupo VI.</p>
+      </div>
+      <div style="background:var(--blanco);border-top:4px solid var(--naranja);padding:20px 22px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--oscuro);letter-spacing:.5px;">La cantera</div>
+        <div style="font-size:11px;font-weight:700;color:var(--naranja);letter-spacing:1.5px;text-transform:uppercase;margin:4px 0 8px;">Del benjamín al primer equipo</div>
+        <p style="font-size:13px;color:#555;line-height:1.6;">Equipos de base en todas las categorías formativas, la base sobre la que se ha sostenido el club durante casi cien años de fútbol en el Alto Palancia.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <img id="footer-escudo" src="https://footballlogosandkits.com/images_esc3/ESPA/VALENCIA/escudos/ESC_C.D.%20SONEJA.png" alt="Escudo CD Soneja" style="height:64px;width:auto;object-fit:contain"/>
+      <div class="club-name" style="margin-top:10px;color:#fff">CD Soneja<span>Club Deportivo Soneja · 1928</span></div>
+      <p style="margin-top:12px;font-size:13px;line-height:1.6">Campo Municipal El Arco<br/>12480 Soneja · Castellón<br/>+34 684 454 669</p>
+    </div>
+    <div class="footer-col"><h5>Equipo</h5><a onclick="showPage('plantilla')">Plantilla</a><a onclick="showPage('clasificacion')">Clasificación</a><a onclick="showPage('partidos')">Calendario</a></div>
+    <div class="footer-col"><h5>Afición</h5><a onclick="showPage('entradas')">Entradas</a><a onclick="showPage('abonate')">Abónate</a><a onclick="showPage('tienda')">Tienda oficial</a><a onclick="showPage('contacto')">Contacto</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Club Deportivo Soneja</span>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/cdsoneja/" target="_blank" title="Instagram CD Soneja">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+    </div>
+    <span><a onclick="openLegalModal()" style="color:rgba(255,255,255,.5);cursor:pointer;text-decoration:none" onmouseover="this.style.color='#ff9147'" onmouseout="this.style.color='rgba(255,255,255,.5)'">Política de privacidad · Aviso legal</a></span>
+  </div>
+</footer>
+
+  
+
+<div class="news-modal-overlay" id="newsModalOverlay" onclick="if(event.target===this)closeNewsModal()">
+  <div class="news-modal">
+    <button class="news-modal-close" onclick="closeNewsModal()">✕</button>
+    <img class="news-modal-img" id="modal-img" src="" alt="" style="display:none"/>
+    <div class="news-modal-body">
+      <div class="news-modal-cat" id="modal-cat"></div>
+      <div class="news-modal-title" id="modal-title"></div>
+      <div class="news-modal-meta" id="modal-meta"></div>
+      <div class="news-modal-content" id="modal-content"></div>
+    </div>
+  </div>
+</div>
+
+<div class="legal-modal-overlay" id="legalModalOverlay" onclick="if(event.target===this)closeLegalModal()" style="display:none;position:fixed;inset:0;z-index:9000">
+  <div class="legal-modal">
+    <button class="legal-modal-close" onclick="closeLegalModal()">✕</button>
+    <h1>Aviso Legal y Política de Privacidad</h1>
+    <p class="legal-sub">Última actualización: agosto de 2026 · Club Deportivo Soneja</p>
+
+    <h2>1. Titular del sitio web</h2>
+    <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se informa que el titular de este sitio web es el <strong>Club Deportivo Soneja</strong>, con domicilio social en el Campo Municipal El Arco, 12480 Soneja (Castellón), España. Teléfono: +34 684 454 669. Correo electrónico: info@cdsoneja.es.</p>
+
+    <h2>2. Objeto y ámbito de aplicación</h2>
+    <p>El presente Aviso Legal regula el acceso, navegación y uso del sitio web oficial del Club Deportivo Soneja. El acceso y uso del sitio implica la aceptación plena y sin reservas de todas las disposiciones incluidas en este Aviso Legal. El club se reserva el derecho a modificar, en cualquier momento y sin previo aviso, la presentación y configuración del sitio, así como el presente Aviso Legal.</p>
+
+    <h2>3. Propiedad intelectual e industrial</h2>
+    <p>Todos los contenidos del sitio web —incluyendo, sin carácter limitativo, textos, fotografías, gráficos, imágenes, iconos, escudos, logotipos, marcas, nombres comerciales, vídeos y diseños— son propiedad exclusiva del CD Soneja o de terceros que han autorizado su uso, y están protegidos por las leyes españolas e internacionales de propiedad intelectual e industrial.</p>
+    <p>Queda expresamente prohibida la reproducción, distribución, comunicación pública o transformación de dichos contenidos sin autorización escrita previa del CD Soneja, salvo para uso personal y privado del usuario.</p>
+
+    <h2>4. Protección de datos personales</h2>
+    <p>De conformidad con el Reglamento (UE) 2016/679 del Parlamento Europeo (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), el CD Soneja informa:</p>
+    <ul>
+      <li><strong>Responsable del tratamiento:</strong> Club Deportivo Soneja.</li>
+      <li><strong>Finalidad:</strong> Gestión de usuarios registrados, envío de comunicaciones relacionadas con la actividad del CD Soneja y mejora de la experiencia de navegación.</li>
+      <li><strong>Legitimación:</strong> Consentimiento del interesado o ejecución de un contrato.</li>
+      <li><strong>Destinatarios:</strong> Los datos no serán cedidos a terceros salvo obligación legal.</li>
+      <li><strong>Derechos:</strong> El usuario puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad dirigiéndose a <strong>info@cdsoneja.es</strong>.</li>
+      <li><strong>Conservación:</strong> Los datos se conservarán durante el tiempo necesario para cumplir la finalidad para la que fueron recabados.</li>
+    </ul>
+
+    <h2>5. Política de cookies</h2>
+    <p>Este sitio web utiliza cookies propias y de terceros con la finalidad de mejorar la experiencia de navegación y analizar el uso del sitio. Las cookies técnicas son necesarias para el funcionamiento del portal; las cookies analíticas y de personalización requieren el consentimiento previo del usuario. El usuario puede configurar su navegador para rechazar o eliminar las cookies, si bien esto puede afectar al correcto funcionamiento de determinadas funcionalidades del sitio.</p>
+
+    <h2>6. Responsabilidad</h2>
+    <p>El CD Soneja no garantiza la disponibilidad y continuidad del funcionamiento del sitio web ni la ausencia de errores en los contenidos. En la medida permitida por la legislación aplicable, el club excluye cualquier responsabilidad por daños y perjuicios de cualquier naturaleza que pudieran derivarse del acceso o uso del sitio, incluyendo virus informáticos o fallos de seguridad.</p>
+    <p>Los enlaces a sitios web de terceros que pudieran incluirse en este sitio tienen por objeto únicamente facilitar información al usuario. El CD Soneja no asume responsabilidad alguna sobre los contenidos de dichos sitios ni garantiza la ausencia de virus u otros elementos dañinos.</p>
+
+    <h2>7. Legislación aplicable y jurisdicción</h2>
+    <p>Las relaciones entre el CD Soneja y el usuario se regirán por la legislación española vigente. Para la resolución de cualquier controversia derivada del acceso o uso de este sitio, el club y el usuario, con renuncia expresa a cualquier otro fuero que pudiera corresponderles, se someten a la jurisdicción de los Juzgados y Tribunales de Castellón.</p>
+
+    <h2>8. Contacto</h2>
+    <p>Para cualquier consulta relacionada con el presente Aviso Legal o con el tratamiento de sus datos personales, puede ponerse en contacto con el CD Soneja a través de la siguiente dirección de correo electrónico: <strong>info@cdsoneja.es</strong> o por correo postal en el Campo Municipal El Arco, 12480 Soneja (Castellón).</p>
+  </div>
+</div>
+
+<script>
+const NEWS_DEFAULT=[
+  {id:1,title:"El CD Soneja cierra la temporada goleando 5-2 al Jove Español San Vicente",cat:"Crónica · Jornada 34",summary:"El conjunto de El Arco se despidió de su afición con la mejor goleada del curso y cerró la temporada 2025/26 en décima posición con 45 puntos.",img:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800&auto=format&fit=crop",date:"2026-05-09",content:`El CD Soneja puso el broche perfecto a su tercera temporada en Tercera Federación con una goleada por 5-2 al FC Jove Español San Vicente en el Campo Municipal El Arco, en el partido correspondiente a la trigésimo cuarta y última jornada del Grupo VI.
+
+Con este resultado, el conjunto del Alto Palancia cerró el curso 2025/26 en décima posición con 45 puntos, fruto de trece victorias, seis empates y quince derrotas, con 35 goles a favor y 42 en contra.
+
+La temporada no fue sencilla. El equipo llegó a ocupar puestos de descenso durante varias jornadas del primer tramo de competición, pero fue creciendo con el paso de los meses hasta asegurar la permanencia con un margen holgado sobre los puestos de descenso a la Lliga Comunitat.
+
+El Soneja encadena así cuatro temporadas consecutivas en categoría nacional desde su histórico ascenso en junio de 2023.`},
+  {id:2,title:"Carlos Ortí seguirá al frente del CD Soneja la próxima temporada",cat:"Primer Equipo",summary:"El club confirma la continuidad del entrenador para el curso 2026/27 tras certificar la permanencia en el Grupo VI de Tercera Federación.",img:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800&auto=format&fit=crop",date:"2026-05-05",content:`El CD Soneja ha anunciado la renovación de Carlos Ortí como entrenador del primer equipo para la temporada 2026-2027, dando continuidad al proyecto deportivo tras certificar la permanencia en el Grupo VI de Tercera Federación.
+
+Ortí llegó al banquillo de El Arco en mayo de 2025, con el reto de consolidar al Soneja en su tercera temporada consecutiva en categoría nacional. El curso no fue sencillo, especialmente en un inicio en el que el equipo llegó a ocupar puestos de descenso durante varias jornadas, pero el conjunto sonejero fue creciendo con el paso de la competición hasta asegurar la salvación con margen.
+
+La continuidad del técnico es la primera pieza de un proyecto que el club quiere volver a construir sobre jugadores jóvenes en progresión.`},
+  {id:3,title:"El CD Soneja asegura cinco renovaciones para la próxima temporada",cat:"Fichajes",summary:"Juan Carlos, Iker Sáez, Guille Francés, Borja Lucas y Juancho continuarán vistiendo la camiseta naranja en el curso 2026/27.",img:"https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800&auto=format&fit=crop",date:"2026-05-20",content:`El CD Soneja continúa dando forma a su plantilla para la temporada 2026-2027 con la renovación de cinco futbolistas importantes: Juan Carlos, Iker Sáez, Guille Francés, Borja Lucas y Juancho.
+
+Juan Carlos está llamado a seguir siendo una referencia ofensiva en El Arco, mientras que Iker Sáez aporta talento y personalidad en el uno contra uno. Guille Francés firmó una notable evolución durante la temporada y da calidad en las zonas de creación.
+
+En defensa, Borja Lucas fue uno de los centrales que más creció durante el curso, destacando por su contundencia defensiva y su salida de balón. Juancho, por su parte, completó una temporada de trabajo, adaptación y crecimiento dentro del grupo.`},
+  {id:4,title:"Vicent Dolz deja la UD Alzira y ficha por el CD Soneja",cat:"Fichajes",summary:"El portero de 30 años llega a El Arco tras su tercera etapa en el conjunto alzireño, donde disputó 54 partidos.",img:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&auto=format&fit=crop",date:"2026-06-02",content:`El CD Soneja ha cerrado la incorporación del guardameta Vicent Dolz para la temporada 2026-2027. El portero, natural de Alzira y de 30 años, llega procedente de la UD Alzira, club en el que ha vivido tres etapas distintas y con el que ha disputado 54 partidos.
+
+Con la llegada de Dolz, el conjunto del Alto Palancia refuerza una portería que compartirá con el joven José Emilio Chanza, en una apuesta que combina experiencia y proyección.`},
+  {id:5,title:"Cuarta temporada consecutiva del CD Soneja en Tercera Federación",cat:"Club",summary:"El equipo del Alto Palancia afronta el curso 2026/27 en el Grupo VI, tres años después de su histórico ascenso al fútbol nacional.",img:"https://images.unsplash.com/photo-1459865264687-595d652de67e?w=800&auto=format&fit=crop",date:"2026-06-30",content:`El CD Soneja afrontará en 2026/27 su cuarta temporada consecutiva en Tercera Federación, la quinta categoría del fútbol español, tres años después del ascenso confirmado en junio de 2023 gracias a la ampliación de la categoría.
+
+Desde entonces, el club fundado en 1928 ha firmado un duodécimo puesto (2023/24), un noveno —su mejor clasificación histórica— en 2024/25 y un décimo puesto en 2025/26.
+
+El Campo Municipal El Arco, con capacidad para 1.000 espectadores, volverá a ser el escenario de los partidos como local de un club que compitió exclusivamente en categorías regionales durante sus primeros 95 años de vida.`}
+];
+let news=NEWS_DEFAULT;
+
+let matches=[
+  {id:1,home:"CD Soneja",away:"UD Vall de Uxó",hg:2,ag:1,status:"played",date:"",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2025/26"},
+  {id:2,home:"Recambios Colón",away:"CD Soneja",hg:0,ag:1,status:"played",date:"",venue:"Campo del Recambios Colón",comp:"Tercera Federación · Grupo VI · 2025/26"},
+  {id:3,home:"CD Soneja",away:"CF La Nucía",hg:0,ag:0,status:"played",date:"",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2025/26"},
+  {id:4,home:"UD Alzira",away:"CD Soneja",hg:1,ag:2,status:"played",date:"",venue:"Campo de la UD Alzira",comp:"Tercera Federación · Grupo VI · 2025/26"},
+  {id:5,home:"CD Soneja",away:"Atlético Saguntino",hg:2,ag:1,status:"played",date:"",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2025/26"},
+  {id:6,home:"CD Soneja",away:"Athletic Torrellano",hg:1,ag:0,status:"played",date:"",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2025/26"},
+  {id:7,home:"CD Soneja",away:"FC Jove Español",hg:5,ag:2,status:"played",date:"2026-05-09",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · J34"},
+  {id:8,home:"CD Soneja",away:"Villarreal CF C",hg:null,ag:null,status:"upcoming",date:"Jornada 1 · por confirmar",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2026/27"},
+  {id:9,home:"Torrent CF",away:"CD Soneja",hg:null,ag:null,status:"upcoming",date:"Jornada 2 · por confirmar",venue:"Campo del Torrent CF",comp:"Tercera Federación · Grupo VI · 2026/27"},
+  {id:10,home:"CD Soneja",away:"CD Acero",hg:null,ag:null,status:"upcoming",date:"Jornada 3 · por confirmar",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2026/27"},
+  {id:11,home:"Atlético Saguntino",away:"CD Soneja",hg:null,ag:null,status:"upcoming",date:"Jornada 4 · por confirmar",venue:"Campo del Atlético Saguntino",comp:"Tercera Federación · Grupo VI · 2026/27"},
+  {id:12,home:"CD Soneja",away:"SC Torrevieja",hg:null,ag:null,status:"upcoming",date:"Jornada 5 · por confirmar",venue:"Campo Municipal El Arco · Soneja",comp:"Tercera Federación · Grupo VI · 2026/27"},
+  {id:13,home:"UD Vall de Uxó",away:"CD Soneja",hg:null,ag:null,status:"upcoming",date:"Jornada 6 · por confirmar",venue:"Campo de la UD Vall de Uxó",comp:"Tercera Federación · Grupo VI · 2026/27"}
+];
+
+// Plantilla del primer equipo. Dorsales, posiciones y nombres según el listado oficial del club.
+// Plantilla del primer equipo. Dorsales, posiciones, nombres y edades según el listado oficial del club.
+const SQUAD_DEFAULT=[
+  {id:1, num:1, name:"José Emilio",     pos:"Portero",       age:23},
+  {id:2, num:25,name:"Juan Ibáñez",     pos:"Portero",       age:20},
+  {id:3, num:13,name:"Juanvi Muñoz",    pos:"Portero",       age:24},
+
+  {id:4, num:4, name:"I. Torregrosa",   pos:"Defensa",       age:26},
+  {id:5, num:16,name:"Chus",            pos:"Defensa",       age:30},
+  {id:6, num:3, name:"Sergio Alcolea",  pos:"Defensa",       age:23},
+  {id:7, num:2, name:"Berbe",           pos:"Defensa",       age:24},
+  {id:8, num:24,name:"Borja Lucas",     pos:"Defensa",       age:25},
+  {id:9, num:28,name:"Pablo Ros",       pos:"Defensa",       age:25},
+
+  {id:10,num:5, name:"Carlos Torres",   pos:"Centrocampista",age:20},
+  {id:11,num:6, name:"C. Panadés",      pos:"Centrocampista",age:28},
+  {id:12,num:14,name:"Borja Tárrega",   pos:"Centrocampista",age:29},
+  {id:13,num:23,name:"Jordi Hernández", pos:"Centrocampista",age:19},
+  {id:14,num:27,name:"Iker Sáez",       pos:"Centrocampista",age:20},
+  {id:15,num:8, name:"G. Francés",      pos:"Centrocampista",age:26},
+  {id:16,num:21,name:"J. Sastre",       pos:"Centrocampista",age:26},
+  {id:17,num:22,name:"C. Flores",       pos:"Centrocampista",age:20},
+  {id:18,num:17,name:"T. Rouquet",      pos:"Centrocampista",age:23},
+
+  {id:19,num:11,name:"Gabriel Santos",  pos:"Delantero",     age:24},
+  {id:20,num:9, name:"J. Rico",         pos:"Delantero",     age:24},
+  {id:21,num:7, name:"Víctor Juliá",    pos:"Delantero",     age:27},
+  {id:22,num:10,name:"Rulo",            pos:"Delantero",     age:28},
+  {id:23,num:12,name:"Jaume Ibars",     pos:"Delantero",     age:20},
+  {id:24,num:28,name:"Sergio Soler",    pos:"Delantero",     age:20},
+  {id:25,num:19,name:"F. García",       pos:"Delantero",     age:21},
+  {id:26,num:29,name:"I. Sawadogo",     pos:"Delantero",     age:20}
+];
+let squad=SQUAD_DEFAULT;
+
+const CATEGORIAS = {
+  primer:   { label: 'Primer Equipo', coach: 'Entrenador: Carlos Ortí',   key: 'soneja_squad' },
+  juvenil:  { label: 'Juvenil',       coach: 'Entrenador: por confirmar', key: 'soneja_squad_juvenil' },
+  cadete:   { label: 'Cadete',        coach: 'Entrenador: por confirmar', key: 'soneja_squad_cadete' },
+  infantil: { label: 'Infantil',      coach: 'Entrenador: por confirmar', key: 'soneja_squad_infantil' },
+  alevin:   { label: 'Alevín',        coach: 'Entrenador: por confirmar', key: 'soneja_squad_alevin' },
+  benjamin: { label: 'Benjamín',      coach: 'Entrenador: por confirmar', key: 'soneja_squad_benjamin' }
+};
+
+const DEFAULT_JUVENIL = [
+  {id:2001,num:1, name:"Marcos Iglesias",  pos:"Portero",       club:"Cantera CD Soneja", age:18},
+  {id:2002,num:2, name:"Diego Ruano",      pos:"Defensa",       club:"Cantera CD Soneja", age:17},
+  {id:2003,num:3, name:"Adrián Casas",     pos:"Defensa",       club:"Cantera CD Soneja", age:18},
+  {id:2004,num:4, name:"Pablo Soler",      pos:"Defensa",       club:"Cantera CD Soneja", age:17},
+  {id:2005,num:5, name:"Hugo Llorente",    pos:"Defensa",       club:"Cantera CD Soneja", age:18},
+  {id:2006,num:6, name:"Iván Bermejo",     pos:"Centrocampista",club:"Cantera CD Soneja", age:17},
+  {id:2007,num:8, name:"Samuel Vega",      pos:"Centrocampista",club:"Cantera CD Soneja", age:18},
+  {id:2008,num:10,name:"Mateo Prieto",     pos:"Centrocampista",club:"Cantera CD Soneja", age:17},
+  {id:2009,num:11,name:"Javier Navarro",   pos:"Delantero",     club:"Cantera CD Soneja", age:18},
+  {id:2010,num:9, name:"Alejandro Molina", pos:"Delantero",     club:"Cantera CD Soneja", age:18},
+  {id:2011,num:7, name:"Rubén Serrano",    pos:"Delantero",     club:"Cantera CD Soneja", age:17}
+];
+
+const DEFAULT_CADETE = [
+  {id:3001,num:1, name:"Nicolás Campos",   pos:"Portero",       club:"Cantera CD Soneja", age:15},
+  {id:3002,num:2, name:"Tomás Reina",      pos:"Defensa",       club:"Cantera CD Soneja", age:15},
+  {id:3003,num:3, name:"Andrés Cano",      pos:"Defensa",       club:"Cantera CD Soneja", age:14},
+  {id:3004,num:4, name:"Carlos Pons",      pos:"Defensa",       club:"Cantera CD Soneja", age:15},
+  {id:3005,num:6, name:"Joel Ferrer",      pos:"Centrocampista",club:"Cantera CD Soneja", age:14},
+  {id:3006,num:8, name:"Bruno Ortiz",      pos:"Centrocampista",club:"Cantera CD Soneja", age:15},
+  {id:3007,num:10,name:"Óscar Blanco",     pos:"Centrocampista",club:"Cantera CD Soneja", age:15},
+  {id:3008,num:9, name:"Raúl Sáez",        pos:"Delantero",     club:"Cantera CD Soneja", age:14},
+  {id:3009,num:11,name:"Álex Herrero",     pos:"Delantero",     club:"Cantera CD Soneja", age:15},
+  {id:3010,num:7, name:"Marcos Gil",       pos:"Delantero",     club:"Cantera CD Soneja", age:14}
+];
+
+const DEFAULT_INFANTIL = [
+  {id:4001,num:1, name:"Leo Pascual",      pos:"Portero",       club:"Cantera CD Soneja", age:13},
+  {id:4002,num:2, name:"Noa Bravo",        pos:"Defensa",       club:"Cantera CD Soneja", age:12},
+  {id:4003,num:3, name:"Matías Ramos",     pos:"Defensa",       club:"Cantera CD Soneja", age:13},
+  {id:4004,num:4, name:"Luca Mendía",      pos:"Defensa",       club:"Cantera CD Soneja", age:12},
+  {id:4005,num:6, name:"Iker Toral",       pos:"Centrocampista",club:"Cantera CD Soneja", age:13},
+  {id:4006,num:8, name:"Fran Pedraza",     pos:"Centrocampista",club:"Cantera CD Soneja", age:12},
+  {id:4007,num:10,name:"Dani Aguilar",     pos:"Centrocampista",club:"Cantera CD Soneja", age:13},
+  {id:4008,num:9, name:"Sergio Trujillo",  pos:"Delantero",     club:"Cantera CD Soneja", age:12},
+  {id:4009,num:11,name:"Adrián Cobos",     pos:"Delantero",     club:"Cantera CD Soneja", age:13}
+];
+
+const DEFAULT_ALEVIN = [
+  {id:5001,num:1, name:"Arián Valls",      pos:"Portero",       club:"Cantera CD Soneja", age:11},
+  {id:5002,num:2, name:"Martín Durán",     pos:"Defensa",       club:"Cantera CD Soneja", age:10},
+  {id:5003,num:3, name:"Enzo Fuente",      pos:"Defensa",       club:"Cantera CD Soneja", age:11},
+  {id:5004,num:4, name:"Thiago Mora",      pos:"Defensa",       club:"Cantera CD Soneja", age:10},
+  {id:5005,num:6, name:"Biel Sanz",        pos:"Centrocampista",club:"Cantera CD Soneja", age:11},
+  {id:5006,num:8, name:"Oliver Llopis",    pos:"Centrocampista",club:"Cantera CD Soneja", age:10},
+  {id:5007,num:9, name:"Hugo Esteve",      pos:"Delantero",     club:"Cantera CD Soneja", age:11},
+  {id:5008,num:11,name:"Ian Castells",     pos:"Delantero",     club:"Cantera CD Soneja", age:10}
+];
+
+const DEFAULT_BENJAMIN = [
+  {id:6001,num:1, name:"Álvaro Gimeno",    pos:"Portero",       club:"Cantera CD Soneja", age:9},
+  {id:6002,num:2, name:"Nil Barberá",      pos:"Defensa",       club:"Cantera CD Soneja", age:8},
+  {id:6003,num:3, name:"Aitor Beltrán",    pos:"Defensa",       club:"Cantera CD Soneja", age:9},
+  {id:6004,num:6, name:"Marc Tortajada",   pos:"Centrocampista",club:"Cantera CD Soneja", age:8},
+  {id:6005,num:8, name:"Izan Silvestre",   pos:"Centrocampista",club:"Cantera CD Soneja", age:9},
+  {id:6006,num:9, name:"Pau Ferrandis",    pos:"Delantero",     club:"Cantera CD Soneja", age:8},
+  {id:6007,num:11,name:"Jan Colomer",      pos:"Delantero",     club:"Cantera CD Soneja", age:9}
+];
+
+function getSquadDefault(cat){
+  switch(cat){
+    case 'juvenil':  return DEFAULT_JUVENIL;
+    case 'cadete':   return DEFAULT_CADETE;
+    case 'infantil': return DEFAULT_INFANTIL;
+    case 'alevin':   return DEFAULT_ALEVIN;
+    case 'benjamin': return DEFAULT_BENJAMIN;
+    default: return [];
+  }
+}
+
+let currentCategoria = 'primer';
+
+function getSquadForCategoria(cat){
+  if(cat === 'primer') return squad;
+  return getSquadDefault(cat);
+}
+
+function switchPlantilla(cat){
+  currentCategoria = cat;
+  const cats = Object.keys(CATEGORIAS);
+  document.querySelectorAll('.plantilla-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', cats[i] === cat);
+  });
+  renderSquad();
+}
+
+function toggleNavDropdown(e){
+  const trigger=e.currentTarget;
+  const menu=trigger.querySelector('.nav-dropdown-menu');
+  const wasOpen=trigger.classList.contains('open');
+  closeNavDropdowns();
+  if(!wasOpen){
+    trigger.classList.add('open');
+    const r=trigger.getBoundingClientRect();
+    let left=r.left;
+    if(left+menu.offsetWidth>window.innerWidth-10) left=window.innerWidth-menu.offsetWidth-10;
+    if(left<10) left=10;
+    menu.style.top=r.bottom+'px';
+    menu.style.left=left+'px';
+  }
+}
+function goToSquad(e,cat){
+  e.stopPropagation();
+  closeNavDropdowns();
+  showPage('plantilla');
+  switchPlantilla(cat);
+}
+function closeNavDropdowns(){
+  document.querySelectorAll('.nav-dropdown-trigger.open').forEach(t=>t.classList.remove('open'));
+}
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.nav-dropdown-trigger')) closeNavDropdowns();
+});
+window.addEventListener('scroll', closeNavDropdowns, true);
+window.addEventListener('resize', closeNavDropdowns);
+
+
+// Clasificaciones del Grupo VI desde que el CD Soneja compite en Tercera Federación.
+// Los equipos van en el orden oficial de la clasificación (el desempate en España es
+// el enfrentamiento directo, no la diferencia de goles), por eso no se reordenan al pintar.
+const CLASIFICACIONES={
+  '2026/27':{
+    nota:'Temporada en curso · la competición aún no ha comenzado · 18 equipos en orden alfabético · 4 equipos nuevos en el grupo',
+    pendiente:true,
+    equipos:[
+      {name:"CD Acero",                pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:"",nuevo:"Asciende de Lliga Comunitat"},
+      {name:"Athletic Club Torrellano",pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"Atlético Levante UD",     pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"Atlético Saguntino",      pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"Atzeneta UE",             pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"CD Buñol",                pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"Crevillente Deportivo",   pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"CD Eldense B",            pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:"",nuevo:"Asciende de Lliga Comunitat"},
+      {name:"Hércules CF B",           pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"FC Jove Español",         pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"Ontinyent 1931 CF",       pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"CD Roda",                 pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"CD Soneja",               pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:"",isTnf:true},
+      {name:"Torrent CF",              pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:"",nuevo:"Desciende de Segunda Federación"},
+      {name:"SC Torrevieja",           pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:"",nuevo:"Asciende de Lliga Comunitat"},
+      {name:"CD Utiel",                pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"UD Vall de Uxó",          pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""},
+      {name:"Villarreal CF C",         pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0,status:""}
+    ]
+  },
+  '2025/26':{
+    nota:'Clasificación final · 34 jornadas · CD Soneja 10º con 45 puntos',
+    equipos:[
+      {name:"UD Castellonense",        pj:34,g:20,e:7, p:7, gf:56,gc:30,pts:67,status:"ascenso"},
+      {name:"Atlético Saguntino",      pj:34,g:20,e:6, p:8, gf:49,gc:29,pts:66,status:"playoff"},
+      {name:"Atlético Levante UD",     pj:34,g:18,e:11,p:5, gf:54,gc:26,pts:65,status:"playoff"},
+      {name:"Villarreal CF C",         pj:34,g:19,e:6, p:9, gf:64,gc:36,pts:63,status:"playoff"},
+      {name:"CF La Nucía",             pj:34,g:16,e:13,p:5, gf:44,gc:26,pts:61,status:"playoff"},
+      {name:"CD Buñol",                pj:34,g:13,e:11,p:10,gf:34,gc:40,pts:50,status:""},
+      {name:"UD Vall de Uxó",          pj:34,g:13,e:10,p:11,gf:31,gc:29,pts:49,status:""},
+      {name:"Ontinyent 1931 CF",       pj:34,g:13,e:9, p:12,gf:32,gc:30,pts:48,status:""},
+      {name:"Athletic Club Torrellano",pj:34,g:13,e:8, p:13,gf:40,gc:38,pts:47,status:""},
+      {name:"CD Soneja",               pj:34,g:13,e:6, p:15,gf:35,gc:42,pts:45,status:"",isTnf:true},
+      {name:"Hércules CF B",           pj:34,g:10,e:11,p:13,gf:31,gc:46,pts:41,status:""},
+      {name:"CD Roda",                 pj:34,g:11,e:7, p:16,gf:32,gc:45,pts:40,status:""},
+      {name:"Crevillente Deportivo",   pj:34,g:9, e:11,p:14,gf:44,gc:49,pts:38,status:""},
+      {name:"FC Jove Español",         pj:34,g:10,e:8, p:16,gf:35,gc:44,pts:38,status:""},
+      {name:"Atzeneta UE",             pj:34,g:10,e:7, p:17,gf:29,gc:50,pts:37,status:""},
+      {name:"CD Utiel",                pj:34,g:7, e:10,p:17,gf:30,gc:45,pts:31,status:""},
+      {name:"UD Alzira",               pj:34,g:7, e:10,p:17,gf:32,gc:49,pts:31,status:"descenso"},
+      {name:"Recambios Colón CD",      pj:34,g:2, e:13,p:19,gf:27,gc:55,pts:19,status:"descenso"}
+    ]
+  },
+  '2024/25':{
+    nota:'Clasificación final · 34 jornadas · CD Soneja 9º con 47 puntos (mejor puesto histórico)',
+    equipos:[
+      {name:"CD Castellón B",          pj:34,g:18,e:4, p:12,gf:76,gc:58,pts:58,status:"ascenso"},
+      {name:"CD Roda",                 pj:34,g:15,e:12,p:7, gf:52,gc:32,pts:57,status:"playoff"},
+      {name:"CF La Nucía",             pj:34,g:15,e:11,p:8, gf:46,gc:24,pts:56,status:"playoff"},
+      {name:"UD Castellonense",        pj:34,g:15,e:11,p:8, gf:36,gc:30,pts:56,status:"playoff"},
+      {name:"CD Utiel",                pj:34,g:14,e:12,p:8, gf:38,gc:31,pts:54,status:"playoff"},
+      {name:"Villarreal CF C",         pj:34,g:12,e:14,p:8, gf:55,gc:37,pts:50,status:""},
+      {name:"Atzeneta UE",             pj:34,g:14,e:8, p:12,gf:36,gc:34,pts:50,status:""},
+      {name:"UD Vall de Uxó",          pj:34,g:13,e:10,p:11,gf:37,gc:36,pts:49,status:""},
+      {name:"CD Soneja",               pj:34,g:11,e:14,p:9, gf:36,gc:34,pts:47,status:"",isTnf:true},
+      {name:"Atlético Saguntino",      pj:34,g:10,e:16,p:8, gf:41,gc:36,pts:46,status:""},
+      {name:"Ontinyent 1931 CF",       pj:34,g:11,e:12,p:11,gf:34,gc:35,pts:45,status:""},
+      {name:"Atlético Levante UD",     pj:34,g:13,e:5, p:16,gf:34,gc:39,pts:44,status:""},
+      {name:"FC Jove Español",         pj:34,g:12,e:7, p:15,gf:36,gc:46,pts:43,status:""},
+      {name:"Crevillente Deportivo",   pj:34,g:10,e:11,p:13,gf:34,gc:44,pts:41,status:""},
+      {name:"Athletic Club Torrellano",pj:34,g:8, e:15,p:11,gf:35,gc:39,pts:39,status:""},
+      {name:"CF Benidorm",             pj:34,g:9, e:11,p:14,gf:36,gc:51,pts:38,status:"descenso"},
+      {name:"Patacona CF",             pj:34,g:5, e:12,p:17,gf:35,gc:59,pts:27,status:"descenso"},
+      {name:"UD Rayo Ibense",          pj:34,g:6, e:5, p:23,gf:23,gc:57,pts:23,status:"descenso"}
+    ]
+  },
+  '2023/24':{
+    nota:'Primera temporada del CD Soneja en categoría nacional · 12º con 41 puntos',
+    equipos:[
+      {name:"Elche Ilicitano CF",      pj:34,g:26,e:5, p:3, gf:77,gc:20,pts:83,status:"ascenso"},
+      {name:"FC Jove Español",         pj:34,g:18,e:10,p:6, gf:46,gc:23,pts:64,status:"playoff"},
+      {name:"Ontinyent 1931 CF",       pj:34,g:18,e:6, p:10,gf:39,gc:29,pts:60,status:"playoff"},
+      {name:"Atzeneta UE",             pj:34,g:16,e:12,p:6, gf:44,gc:27,pts:60,status:"playoff"},
+      {name:"CD Utiel",                pj:34,g:14,e:9, p:11,gf:40,gc:38,pts:51,status:"playoff"},
+      {name:"Atlético Levante UD",     pj:34,g:13,e:11,p:10,gf:44,gc:35,pts:50,status:""},
+      {name:"CF Gandía",               pj:34,g:13,e:9, p:12,gf:45,gc:41,pts:48,status:""},
+      {name:"Villarreal CF C",         pj:34,g:12,e:10,p:12,gf:53,gc:44,pts:46,status:""},
+      {name:"CD Roda",                 pj:34,g:12,e:8, p:14,gf:35,gc:32,pts:44,status:""},
+      {name:"Athletic Club Torrellano",pj:34,g:11,e:9, p:14,gf:34,gc:40,pts:42,status:""},
+      {name:"UD Castellonense",        pj:34,g:10,e:11,p:13,gf:38,gc:45,pts:41,status:""},
+      {name:"CD Soneja",               pj:34,g:9, e:14,p:11,gf:37,gc:43,pts:41,status:"",isTnf:true},
+      {name:"Patacona CF",             pj:34,g:11,e:7, p:16,gf:40,gc:52,pts:40,status:""},
+      {name:"CD Castellón B",          pj:34,g:12,e:4, p:18,gf:44,gc:52,pts:40,status:""},
+      {name:"UD Rayo Ibense",          pj:34,g:11,e:6, p:17,gf:28,gc:43,pts:39,status:""},
+      {name:"CD Acero",                pj:34,g:9, e:8, p:17,gf:39,gc:56,pts:35,status:"descenso"},
+      {name:"CD Burriana",             pj:34,g:8, e:9, p:17,gf:26,gc:46,pts:33,status:"descenso"},
+      {name:"Silla CF",                pj:34,g:7, e:4, p:23,gf:27,gc:70,pts:25,status:"descenso"}
+    ]
+  }
+};
+
+let temporadaClasificacion='2026/27';
+
+let trayectoriaData=[
+  {temporada:"2022/23",categoria:"Regional Preferente",puesto:"Ascenso",detalle:"Junio de 2023: la ampliación de Tercera Federación confirma el salto al fútbol nacional.",destacado:true},
+  {temporada:"2023/24",categoria:"Tercera Federación · Grupo VI",puesto:"12º",detalle:"Primera temporada en categoría nacional en los 95 años de historia del club.",destacado:false},
+  {temporada:"2024/25",categoria:"Tercera Federación · Grupo VI",puesto:"9º",detalle:"Mejor clasificación histórica del CD Soneja en competición nacional.",destacado:true},
+  {temporada:"2025/26",categoria:"Tercera Federación · Grupo VI",puesto:"10º",detalle:"45 puntos: 13 victorias, 6 empates y 15 derrotas. 35 goles a favor y 42 en contra.",destacado:false},
+  {temporada:"2026/27",categoria:"Tercera Federación · Grupo VI",puesto:"En curso",detalle:"Cuarta temporada consecutiva en Tercera Federación, con Carlos Ortí en el banquillo.",destacado:true}
+];
+
+let storeItems=[
+  {id:1,name:"Camiseta Oficial CD Soneja — 1ª Equipación",price:45,img:"https://i.etsystatic.com/53627910/r/il/01fc96/6210636172/il_1080xN.6210636172_8e7r.jpg",badge:"Temporada 26/27",url:""},
+  {id:2,name:"Camiseta Oficial CD Soneja — 2ª Equipación",price:45,img:"https://i.etsystatic.com/53627910/r/il/01fc96/6210636172/il_1080xN.6210636172_8e7r.jpg",badge:"Temporada 26/27",url:""},
+  {id:3,name:"Sudadera CD Soneja 1928",price:35,img:"https://cdn.palbincdn.com/users/31244/images/SUDADERA-ALGODON-ORGANICO--POLIESTER-RECICLADO-CAPUCHA-UNISEX-BLANCO-1681829370.jpg",badge:"Novedad",url:""},
+  {id:4,name:"Bufanda CD Soneja",price:12,img:"https://m.media-amazon.com/images/I/61zMOxgFQML._AC_UY1000_.jpg",badge:"Afición",url:""}
+];
+
+const CLUB_ABBR={
+  'cd soneja':'SON',
+  'ud castellonense':'CAS',
+  'atlético saguntino':'SAG',
+  'atlético levante ud':'LEV',
+  'villarreal cf c':'VIL',
+  'cf la nucía':'NUC',
+  'cd buñol':'BUÑ',
+  'ud vall de uxó':'VDU',
+  'ontinyent 1931 cf':'ONT',
+  'athletic club torrellano':'TOR',
+  'athletic torrellano':'TOR',
+  'hércules cf b':'HER',
+  'cd roda':'ROD',
+  'crevillente deportivo':'CRE',
+  'fc jove español':'JOV',
+  'atzeneta ue':'ATZ',
+  'cd utiel':'UTI',
+  'ud alzira':'ALZ',
+  'recambios colón cd':'COL',
+  'recambios colón':'COL',
+  'cd acero':'ACE',
+  'torrent cf':'TRT',
+  'sc torrevieja':'TVJ',
+  'cd eldense b':'ELD',
+  'cd español de san vicente':'ESV'
+};
+
+function isSoneja(n){return (n||'').toLowerCase().includes('soneja');}
+
+function clubIniciales(name){
+  const limpio=(name||'').replace(/[^A-Za-zÁÉÍÓÚÑÜáéíóúñü ]/g,' ').split(/\s+/).filter(Boolean);
+  const utiles=limpio.filter(w=>w.length>2);
+  const base=(utiles.length?utiles:limpio).slice(0,3).map(w=>w[0]).join('');
+  return base.toUpperCase().slice(0,3)||'—';
+}
+
+function getFlag(name){
+  const abbr=CLUB_ABBR[(name||'').toLowerCase()]||clubIniciales(name);
+  return`<div class="club-badge${isSoneja(name)?' local':''}">${abbr}</div>`;
+}
+
+function fmtDate(d){
+  if(!d)return'';
+  const dt=new Date(d);
+  if(isNaN(dt))return d;
+  const D=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const h=dt.getHours()>0?` · ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}h`:'';
+  return`${D[dt.getDay()]} ${dt.getDate()} ${M[dt.getMonth()]}${h}`;
+}
+
+function renderNews(){
+  // La imagen se adapta a lo que pongas. Opcionalmente, en cada noticia:
+  //   ajuste:'cover'   -> recorta la foto a una caja de altura fija
+  //   ajuste:'contain' -> muestra la foto entera dentro de una caja de altura fija
+  //   alto:'260px'     -> altura de esa caja (solo con cover o contain)
+  // Sin nada, la imagen se ve con sus proporciones originales y sin recortes.
+  const tmpl=(n,i)=>{
+    const clase=n.ajuste==='cover'?' class="fit-cover"':n.ajuste==='contain'?' class="fit-contain"':'';
+    const alto=n.alto?` style="--alto-img:${n.alto}"`:'';
+    return`<div class="news-card${i===0?' featured':''}" onclick="openNewsModal(${n.id})">
+    <img${clase}${alto} src="${n.img}" alt="${n.title||''}" onerror="this.src='https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600'"/>
+    <div class="news-body"><div class="news-cat">${n.cat}</div><h3>${n.title}</h3><p class="news-meta">${n.date||''}</p></div>
+  </div>`;};
+  const h=document.getElementById('home-news'),a=document.getElementById('all-news');
+  if(h)h.innerHTML=news.slice(0,3).map(tmpl).join('');
+  if(a)a.innerHTML=news.map(tmpl).join('');
+}
+
+
+function renderMatches(){
+  const firstUp=matches.find(m=>m.status==='upcoming'||m.status==='live');
+  const card=m=>{
+    const esLocal=isSoneja(m.home),esVisitante=isSoneja(m.away);
+    const isNext=firstUp&&m.id===firstUp.id;
+    const flagH=getFlag(m.home),flagA=getFlag(m.away);
+    const sc=m.status==='played'?`${m.hg} – ${m.ag}`:
+              m.status==='live'?`<span style="color:#ff4444"><span class="live-dot"></span>${m.hg||0}–${m.ag||0}</span>`:
+              `<span style="color:var(--amarillo);font-size:20px">VS</span>`;
+    return`<div class="partido-card${isNext?' proximo':''}">
+      <div class="partido-comp${isNext?' nxt':''}">${isNext?'▶ PRÓXIMO · ':''}${m.comp}</div>
+      <div class="partido-estadio">${m.venue}</div>
+      <div class="partido-equipos">
+        <div class="equipo"><div class="equipo-flag">${flagH}</div><div class="equipo-nombre" style="${esLocal?"color:var(--amarillo)":""}">${m.home}</div></div>
+        <div class="partido-resultado">${sc}</div>
+        <div class="equipo"><div class="equipo-flag">${flagA}</div><div class="equipo-nombre" style="${esVisitante?"color:var(--amarillo)":""}">${m.away}</div></div>
+      </div>
+      <div class="partido-fecha">${m.status==='played'?'Finalizado':m.status==='live'?'EN DIRECTO':fmtDate(m.date)}</div>
+    </div>`;
+  };
+  ['home-matches','all-matches'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=matches.map(card).join('');});
+}
+
+function playerImgSrc(img){
+  if(!img) return '';
+  if(img.startsWith('http')||img.startsWith('/')) return img;
+  return img;
+}
+
+function renderSquad(){
+  const el=document.getElementById('squad-content');
+  const coachEl=document.getElementById('squad-coach');
+  if(!el)return;
+  const cat = CATEGORIAS[currentCategoria];
+  const currentSquad = getSquadForCategoria(currentCategoria);
+  if(coachEl) coachEl.innerHTML = cat.coach ? `<strong>${cat.coach}</strong>` : '';
+  const grupos=['Portero','Defensa','Centrocampista','Delantero'];
+  if(!currentSquad.length){
+    el.innerHTML=`<p style="color:#aaa;font-style:italic;margin-top:16px">No hay jugadores registrados en esta categoría todavía.</p>`;
+    return;
+  }
+  el.innerHTML=grupos.map(g=>{
+    const pp=currentSquad.filter(p=>p.pos===g).sort((a,b)=>a.num-b.num);
+    if(!pp.length)return'';
+    return`<div class="grupo-label">${g}s</div>
+    <div class="plantilla-grid">${pp.map(p=>`<div class="jugador-card" style="${p.img?'border-top:none':''}">
+      ${p.img
+        ?`<img src="${playerImgSrc(p.img)}" alt="${p.name}" style="width:100%;height:200px;object-fit:cover;object-position:top;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/><div class="jugador-dorsal" style="display:none">${p.num||'—'}</div>`
+        :`<div class="jugador-dorsal">${p.num||'—'}</div>`}
+      <div class="jugador-info">
+        <div class="jugador-nombre">${p.name}</div>
+        <div class="jugador-pos">${p.pos}</div>
+        <div class="jugador-nac">${[p.club,p.age?p.age+' años':''].filter(Boolean).join(' · ')}</div>
+      </div>
+    </div>`).join('')}</div>`;
+  }).join('');
+}
+
+function renderTable(){
+  const el=document.getElementById('tabla-body'),fd=document.getElementById('tabla-fecha');
+  if(!el)return;
+  const temp=CLASIFICACIONES[temporadaClasificacion]||CLASIFICACIONES['2025/26'];
+  // Se respeta el orden oficial guardado: en España el desempate es el enfrentamiento
+  // directo, así que reordenar por diferencia de goles daría posiciones incorrectas.
+  el.innerHTML=temp.equipos.map((t,i)=>{
+    const pos=i+1;
+    const cls=(t.isTnf?'destacado':t.status==='descenso'?'descenso':'')+(t.status?' zona-'+t.status:'');
+    const etiqueta=t.nuevo?`<span class="tag-nuevo" title="${t.nuevo}">Nuevo</span>`:'';
+    return`<tr class="${cls}"><td class="pos-num">${temp.pendiente?'–':pos}</td><td>${t.name}${etiqueta}</td><td>${t.pj}</td><td>${t.g}</td><td>${t.e}</td><td>${t.p}</td><td>${t.gf}</td><td>${t.gc}</td><td><strong>${t.pts}</strong></td></tr>`;
+  }).join('');
+  if(fd)fd.textContent=temp.nota;
+  const tit=document.getElementById('tabla-temporada');
+  if(tit)tit.textContent=temporadaClasificacion;
+  const ley=document.getElementById('tabla-leyenda');
+  if(ley)ley.style.display=temp.pendiente?'none':'flex';
+}
+
+function switchClasificacion(temporada){
+  if(!CLASIFICACIONES[temporada])return;
+  temporadaClasificacion=temporada;
+  document.querySelectorAll('.temporada-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.temporada===temporada);
+  });
+  renderTable();
+}
+
+function goToStandings(e,temporada){
+  e.stopPropagation();
+  closeNavDropdowns();
+  showPage('clasificacion');
+  switchClasificacion(temporada);
+}
+
+function renderTrayectoria(){
+  const el=document.getElementById('bracket-content');
+  if(!el)return;
+  el.innerHTML=trayectoriaData.map(t=>`<div class="bracket-round">
+      <div class="bracket-round-label">${t.temporada}</div>
+      <div class="bracket-match ${t.destacado?'pendiente':'jugado'}">
+        <div class="bracket-team win"><span>${t.categoria}</span><span class="bracket-score">${t.puesto}</span></div>
+        <div class="bracket-meta">${t.detalle}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderStore(){
+  const el=document.getElementById('store-grid');
+  if(!el)return;
+  el.innerHTML=storeItems.map(s=>`<div class="producto-card" ${s.url?`onclick="window.open('${s.url}','_blank')" style="cursor:pointer"`:''}> 
+    <img src="${s.img}" alt="" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400'"/>
+    <div class="producto-info">
+      ${s.badge?`<div class="producto-badge">${s.badge}</div>`:''}
+      <h4>${s.name}</h4>
+      <div class="producto-precio">${parseFloat(s.price).toFixed(2)} €</div>
+      ${s.url?`<div style="margin-top:10px;background:var(--naranja);color:#fff;text-align:center;padding:8px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Comprar →</div>`:''}
+    </div>
+  </div>`).join('');
+}
+
+function renderAll(){renderNews();renderMatches();renderSquad();renderTable();renderTrayectoria();renderStore();renderEntradas();}
+
+function renderEntradas(){
+  const el=document.getElementById('entradas-grid');
+  if(!el)return;
+  const proximos=matches.filter(m=>m.status==='upcoming'||m.status==='live');
+  if(!proximos.length){
+    el.innerHTML=`<p style="color:#aaa;font-style:italic;grid-column:1/-1">No hay partidos próximos disponibles. Se actualizará cuando se publique el calendario.</p>`;
+    return;
+  }
+  el.innerHTML=proximos.map(m=>`
+    <div class="entrada-card">
+      <div class="entrada-card-header">
+        <div>
+          <div class="entrada-comp">${m.comp}</div>
+          <div class="entrada-rival">${m.home} vs ${m.away}</div>
+        </div>
+        <div class="entrada-fecha-badge">${fmtDate(m.date)}</div>
+      </div>
+      <div class="entrada-card-body">
+        <div class="entrada-info">${m.venue||'Por confirmar'}</div>
+        <button class="btn-entradas" onclick="openEntradasModal('${(m.home+' vs '+m.away).replace(/'/g,"\\'")}','${fmtDate(m.date)}','${(m.venue||'Por confirmar').replace(/'/g,"\\'")}')">Comprar entrada</button>
+      </div>
+    </div>`).join('');
+}
+
+function openEntradasModal(rival, fecha, estadio){
+  document.getElementById('entrada-modal-rival').textContent=rival;
+  document.getElementById('entrada-modal-info').textContent=fecha+' · '+estadio;
+  const el=document.getElementById('entradasModalOverlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeEntradasModal(){
+  document.getElementById('entradasModalOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+
+function openAbonateModal(tipo, precio){
+  document.getElementById('abonate-modal-tipo').textContent='Abono '+tipo;
+  document.getElementById('abonate-modal-precio').textContent=precio+' € / temporada';
+  const precioNum=parseInt(precio);
+  const descuento=Math.round(precioNum*0.5);
+  document.getElementById('abonate-modal-tabla').innerHTML=`
+    <tr><td>Precio normal</td><td class="precio">${precioNum} €</td></tr>
+    <tr><td>Con descuento residente</td><td class="precio">${descuento} €</td></tr>`;
+  const el=document.getElementById('abonateModalOverlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeAbonateModal(){
+  document.getElementById('abonateModalOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+
+function enviarContacto(){
+  const nombre=document.getElementById('c-nombre').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const mensaje=document.getElementById('c-mensaje').value.trim();
+  if(!nombre||!email||!mensaje){alert('Por favor rellena nombre, email y mensaje.');return;}
+  const ok=document.getElementById('contacto-ok');
+  ok.style.display='block';
+  ['c-nombre','c-email','c-asunto','c-mensaje'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  setTimeout(()=>ok.style.display='none',5000);
+}
+
+function openLegalModal(){
+  const el=document.getElementById('legalModalOverlay');
+  el.style.cssText='display:flex;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.8);overflow-y:auto;padding:40px 20px;align-items:flex-start;justify-content:center';
+  document.body.style.overflow='hidden';
+}
+function closeLegalModal(){
+  document.getElementById('legalModalOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+function openNewsModal(id){
+  const n=news.find(x=>x.id===id);if(!n)return;
+  const img=document.getElementById('modal-img');
+  img.src=n.img||'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800';
+  img.style.display='block';
+  document.getElementById('modal-cat').textContent=n.cat||'';
+  document.getElementById('modal-title').textContent=n.title||'';
+  document.getElementById('modal-meta').textContent=n.date||'';
+  document.getElementById('modal-content').textContent=n.content||n.summary||'Sin contenido.';
+  const el=document.getElementById('newsModalOverlay');
+  el.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeNewsModal(){
+  document.getElementById('newsModalOverlay').style.display='none';
+  document.body.style.overflow='';
+}
+
+function showPage(name){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);if(pg)pg.classList.add('active');
+  const map={inicio:0,historia:1,noticias:2,partidos:3,plantilla:4,clasificacion:5,tienda:6,entradas:7,abonate:8,contacto:9};
+  const navs=document.querySelectorAll('nav a');
+  if(map[name]!==undefined&&navs[map[name]])navs[map[name]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+renderAll();
+</script>
+</body>
+</html>
